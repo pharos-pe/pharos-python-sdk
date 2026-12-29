@@ -46,7 +46,7 @@ path = "pharos_sdk/version.py"
 packages = ["pharos_sdk"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=pharos_sdk --cov-report=term-missing"
+addopts = "--cov=pharos_sdk --cov-report=term-missing --cov-fail-under=100"
 
 [tool.ruff]
 line-length = 100

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-12-28
+
+- Read any market segment: pass `segment=` to either client, or switch for a block with
+  `with client.use_segment(Segment.LIGHT_ICE):`. It is safe with threads and asyncio tasks.
+- List the segments an account has access to with `client.segments.list()`.
+- Requests now name the segment in the address, `/api/v1/light-ev/` by default. It returns the
+  same data as `/api/v1/`. A `base_url` that already ends in a segment keeps it.
+- Webhook events carry `segment`.
+
 ## 0.3.0 - 2026-10-31
 
 - Look a vehicle up by exact VIN or engine number with

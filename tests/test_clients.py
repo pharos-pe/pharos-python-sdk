@@ -23,7 +23,7 @@ def test_sync_client_uses_bearer_auth_and_parses_resource() -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen["authorization"] = request.headers["authorization"]
-        assert request.url.path == "/api/v1/importers"
+        assert request.url.path == "/api/v1/light-ev/importers"
         return httpx.Response(status_code=200, json=importer_list_payload())
 
     http_client = httpx.Client(
@@ -152,10 +152,10 @@ def test_declaration_resource_methods() -> None:
     assert isinstance(items.data[0], VehicleItem)
     assert isinstance(item, VehicleItem)
     assert paths == [
-        "/api/v1/declarations/latest",
-        "/api/v1/declarations/118-2026-10-001234-00",
-        "/api/v1/declarations/118-2026-10-001234-00/items",
-        "/api/v1/declarations/118-2026-10-001234-00/items/1",
+        "/api/v1/light-ev/declarations/latest",
+        "/api/v1/light-ev/declarations/118-2026-10-001234-00",
+        "/api/v1/light-ev/declarations/118-2026-10-001234-00/items",
+        "/api/v1/light-ev/declarations/118-2026-10-001234-00/items/1",
     ]
     client.close()
     http_client.close()
@@ -200,9 +200,9 @@ def test_declaration_resource_methods_accept_string_full_number() -> None:
     assert isinstance(items.data[0], VehicleItem)
     assert isinstance(item, VehicleItem)
     assert paths == [
-        "/api/v1/declarations/118-2026-10-001234",
-        "/api/v1/declarations/118-2026-10-001234/items",
-        "/api/v1/declarations/118-2026-10-001234-00/items/1",
+        "/api/v1/light-ev/declarations/118-2026-10-001234",
+        "/api/v1/light-ev/declarations/118-2026-10-001234/items",
+        "/api/v1/light-ev/declarations/118-2026-10-001234-00/items/1",
     ]
     client.close()
     http_client.close()
@@ -346,10 +346,10 @@ def test_async_declaration_resource_methods() -> None:
         assert isinstance(items.data[0], VehicleItem)
         assert isinstance(item, VehicleItem)
         assert paths == [
-            "/api/v1/declarations/latest",
-            "/api/v1/declarations/118-2026-10-001234-00",
-            "/api/v1/declarations/118-2026-10-001234-00/items",
-            "/api/v1/declarations/118-2026-10-001234-00/items/1",
+            "/api/v1/light-ev/declarations/latest",
+            "/api/v1/light-ev/declarations/118-2026-10-001234-00",
+            "/api/v1/light-ev/declarations/118-2026-10-001234-00/items",
+            "/api/v1/light-ev/declarations/118-2026-10-001234-00/items/1",
         ]
         assert not http_client.is_closed
         await http_client.aclose()
@@ -431,9 +431,9 @@ def test_async_declaration_resource_methods_accept_string_full_number() -> None:
         assert isinstance(items.data[0], VehicleItem)
         assert isinstance(item, VehicleItem)
         assert paths == [
-            "/api/v1/declarations/118-2026-10-001234",
-            "/api/v1/declarations/118-2026-10-001234/items",
-            "/api/v1/declarations/118-2026-10-001234-00/items/1",
+            "/api/v1/light-ev/declarations/118-2026-10-001234",
+            "/api/v1/light-ev/declarations/118-2026-10-001234/items",
+            "/api/v1/light-ev/declarations/118-2026-10-001234-00/items/1",
         ]
         assert not http_client.is_closed
         await http_client.aclose()

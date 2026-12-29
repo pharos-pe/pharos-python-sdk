@@ -8,7 +8,7 @@ import httpx
 
 from pharos_sdk.config import ClientConfig
 from pharos_sdk.exceptions import TransportError
-from pharos_sdk.transport.base import USER_AGENT, BaseTransport, build_url
+from pharos_sdk.transport.base import USER_AGENT, BaseTransport
 from pharos_sdk.transport.response import decode_response
 from pharos_sdk.types import JSONObject, QueryParams
 
@@ -33,7 +33,7 @@ class SyncTransport(BaseTransport):
         """Execute a GET request and return the decoded JSON object."""
         try:
             headers = self.headers()
-            url = build_url(base_url=self.config.base_url, path=path)
+            url = self.url(path)
             response = self.client.get(url, params=params, headers=headers)
         except httpx.TransportError as e:
             raise TransportError("Pharos API request failed before receiving a response.") from e

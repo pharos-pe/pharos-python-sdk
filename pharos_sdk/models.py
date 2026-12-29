@@ -24,6 +24,20 @@ class ListEnvelope(Generic[T]):
 
 
 @dataclass(frozen=True)
+class SegmentAccess:
+    """A segment the account has access to.
+
+    ``segment`` is text, not ``Segment``: a segment newer than this version must still be listed. It
+    compares equal to the matching ``Segment`` member.
+    """
+
+    object: str
+    segment: str
+    name: str
+    base_url: str
+
+
+@dataclass(frozen=True)
 class Importer:
     """Company included in the integration scope."""
 
@@ -323,6 +337,8 @@ class WebhookEvent:
     importer: ImporterRef
     resource_url: str
     extra: Dict[str, object] = field(default_factory=dict)
+    #: The segment the declaration belongs to. Text, not ``Segment``: a newer one is read too.
+    segment: str = "light_ev"
 
 
 @dataclass(frozen=True)

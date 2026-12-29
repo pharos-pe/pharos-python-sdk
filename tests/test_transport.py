@@ -251,7 +251,7 @@ def test_a_caller_supplied_client_needs_no_base_url() -> None:
     payload = transport.get(path="/importers")
 
     assert payload == {"object": "ok"}
-    assert seen["url"] == "https://app.pharos.pe/api/v1/importers"
+    assert seen["url"] == "https://app.pharos.pe/api/v1/light-ev/importers"
 
 
 def test_transport_identifies_itself() -> None:

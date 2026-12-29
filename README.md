@@ -44,6 +44,36 @@ with PharosClient(os.environ["PHAROS_API_KEY"]) as client:
     importers = client.importers.list()
 ```
 
+### Segments
+
+Each market segment is the same API with the same key. `Segment.LIGHT_EV` (light electric vehicles) is
+the default; `Segment.LIGHT_ICE` is combustion motorcycles (two, three and four wheels) and
+`Segment.CAR_ICE` combustion cars and pickups, hybrids included.
+
+```python
+from pharos_sdk import PharosClient, Segment
+
+client = PharosClient(os.environ["PHAROS_API_KEY"], segment=Segment.LIGHT_ICE)
+```
+
+To read another segment for a moment, use a context manager. It only affects the current thread
+or asyncio task, and the previous segment is back when the block ends:
+
+```python
+with client.use_segment(Segment.CAR_ICE):
+    latest = client.declarations.latest()
+```
+
+With `AsyncPharosClient` it is the same plain `with`. Ask which segments your account has:
+
+```python
+for access in client.segments.list().data:
+    print(access.segment, access.name, access.base_url)
+```
+
+A segment your account does not have raises `AuthorizationError`. Each webhook endpoint chooses
+the segments it hears about, and `event.segment` says which one a notification belongs to.
+
 ### Looking a vehicle up by VIN or engine number
 
 Available only to keys Pharos has enabled for it; any other key raises

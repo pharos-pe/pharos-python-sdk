@@ -10,6 +10,7 @@ import pytest
 
 from pharos_sdk.exceptions import UnsupportedWebhookEvent, WebhookVerificationError
 from pharos_sdk.models import DeclarationIngestedEvent, DeclarationValidationCompletedEvent
+from pharos_sdk.parsers.webhook_events import parse_webhook_event
 from pharos_sdk.types import JSONObject
 from pharos_sdk.webhooks import WebhookVerifier
 from pharos_sdk.webhooks.verifier import decode_webhook_body, parse_signature_header
@@ -377,3 +378,14 @@ def test_a_result_without_an_evaluation_time_is_accepted() -> None:
     assert isinstance(event, DeclarationValidationCompletedEvent)
     assert event.validation is not None
     assert event.validation.evaluated_at is None
+
+
+@pytest.mark.parametrize(
+    "extra_keys, segment",
+    [({"segment": "car_ice"}, "car_ice"), ({}, "light_ev")],
+)
+def test_an_event_names_its_segment(extra_keys, segment) -> None:
+    event = parse_webhook_event({**webhook_payload(), **extra_keys})
+
+    assert event.segment == segment
+    assert "segment" not in event.extra

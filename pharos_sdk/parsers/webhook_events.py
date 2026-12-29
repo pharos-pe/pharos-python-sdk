@@ -233,6 +233,7 @@ BASE_WEBHOOK_KEYS = {
     "declaration",
     "importer",
     "resource_url",
+    "segment",
     # Parsed onto its own field, so it must not also arrive raw in `extra`.
     "validation",
 }
@@ -264,7 +265,13 @@ def build_event(
         importer=importer,
         resource_url=field_string(payload, key="resource_url", path=path),
         extra=extra,
+        segment=parse_segment(payload, path=path),
     )
+
+
+def parse_segment(payload: JSONObject, *, path: str) -> str:
+    """A notification queued before segments existed names none: it is a light electric one."""
+    return absent_or(payload, "segment", string, path=path) or "light_ev"
 
 
 def build_validation_completed_event(
@@ -290,6 +297,7 @@ def build_validation_completed_event(
         resource_url=field_string(payload, key="resource_url", path=path),
         extra=extra,
         validation=parse_validation_result(validation_payload, path=validation_path),
+        segment=parse_segment(payload, path=path),
     )
 
 

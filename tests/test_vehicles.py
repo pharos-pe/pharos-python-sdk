@@ -24,7 +24,7 @@ def test_find_by_vin_sends_the_identifier_and_parses_the_matches() -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.update(request.url.params)
-        assert request.url.path == "/api/v1/vehicles"
+        assert request.url.path == "/api/v1/light-ev/vehicles"
         return httpx.Response(status_code=200, json=vehicle_lookup_payload())
 
     with _sync_client(handler) as client:
